@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -5,56 +6,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMART KRUSHI 2.0</title>
 <style>
-body{font-family:Arial,sans-serif;background:#eef7e9;margin:0;padding:20px;text-align:center}
-header{background:#176b35;color:white;padding:22px;border-radius:15px}
-.card{background:white;padding:20px;margin:20px auto;border-radius:15px;max-width:450px}
-select,input,button{padding:12px;margin:10px;width:90%;border-radius:8px}
-button{background:#176b35;color:white;border:0;font-size:16px}
-img{max-width:100%;margin-top:15px;border-radius:10px}
-.note{color:#555;font-size:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f8ef;color:#243524}
+header{background:#14532d;color:white;padding:25px 15px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0}
+nav{background:#166534;padding:12px;text-align:center;position:sticky;top:0}
+nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
+main{max-width:950px;margin:auto;padding:15px}
+section{background:white;padding:20px;margin:16px 0;border-radius:14px;box-shadow:0 2px 8px #0001}
+h2{color:#166534}
+select,input,button{padding:12px;margin:7px 0;border-radius:7px;border:1px solid #aaa;max-width:100%}
+button{background:#15803d;color:white;border:0;font-weight:bold;cursor:pointer}
+.card{background:#eff8ed;padding:14px;border-radius:10px;margin-top:12px}
+img{max-width:100%;border-radius:10px}
+footer{background:#14532d;color:white;text-align:center;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🌱 SMART KRUSHI 2.0</h1>
-<p>स्मार्ट शेती, समृद्ध शेतकरी!</p>
+<p>स्मार्ट शेती • आधुनिक तंत्रज्ञान • समृद्ध शेतकरी</p>
+<p>विदर्भातील शेतकऱ्यांसाठी डिजिटल कृषी मार्गदर्शन</p>
 </header>
 
-<div class="card">
-<h2>🌿 पीक निवडा</h2>
-<select id="crop">
-<option>कापूस</option>
-<option>सोयाबीन</option>
-<option>तूर</option>
-<option>गहू</option>
+<nav>
+<a href="#home">मुख्यपृष्ठ</a>
+<a href="#crops">पिके</a>
+<a href="#soil">माती</a>
+<a href="#disease">पीक संरक्षण</a>
+<a href="#water">पाणी</a>
+</nav>
+
+<main>
+
+<section id="home">
+<h2>स्वागत आहे!</h2>
+<p>SMART KRUSHI 2.0 हा शेतकऱ्यांना आधुनिक शेतीविषयी माहिती देणारा डिजिटल उपक्रम आहे.</p>
+<p>योग्य माहिती, तंत्रज्ञान आणि शाश्वत शेती यांचा संगम म्हणजे स्मार्ट कृषी!</p>
+<button onclick="speak('स्मार्ट कृषी दोन पॉइंट झिरो मध्ये आपले स्वागत आहे')">🔊 मराठीत ऐका</button>
+</section>
+
+<section id="crops">
+<h2>🌾 पीक माहिती केंद्र</h2>
+<p>तुमचे पीक निवडा:</p>
+<select id="crop" onchange="showCrop()">
+<option value="">-- पीक निवडा --</option>
+<option value="cotton">कापूस</option>
+<option value="soybean">सोयाबीन</option>
+<option value="tur">तूर</option>
+<option value="wheat">गहू</option>
 </select>
+<div id="cropInfo" class="card">पीक निवडल्यानंतर येथे माहिती दिसेल.</div>
+</section>
 
-<h2>📷 पानाचा फोटो निवडा</h2>
+<section id="soil">
+<h2>🌍 माती आणि खत व्यवस्थापन</h2>
+<ul>
+<li>शेतीसाठी माती परीक्षण करून घेणे महत्त्वाचे आहे.</li>
+<li>मातीतील पोषक घटकांची माहिती मिळवण्यासाठी माती परीक्षण उपयुक्त ठरते.</li>
+<li>सेंद्रिय खतांचा योग्य वापर मातीची सुपीकता टिकवण्यास मदत करतो.</li>
+<li>खतांचे प्रमाण माती परीक्षण आणि कृषी तज्ज्ञांच्या सल्ल्यानुसार ठरवावे.</li>
+</ul>
+</section>
+
+<section id="disease">
+<h2>🛡️ पीक संरक्षण मार्गदर्शन</h2>
+<p>पिकांवर डाग, पाने पिवळी पडणे किंवा कीड दिसल्यास निरीक्षण करणे महत्त्वाचे आहे.</p>
+<label>पिकाच्या पानाचा फोटो निवडा:</label><br>
 <input type="file" accept="image/*" onchange="showPhoto(event)">
-<img id="preview" style="display:none">
+<div id="photo"></div>
+<p><b>टीप:</b> ही सुविधा सध्या फक्त फोटो दाखवते. रोगाचे AI निदान करत नाही. अचूक निदानासाठी कृषी अधिकारी किंवा तज्ज्ञांचा सल्ला घ्या.</p>
+</section>
 
-<h3 id="result">तुमचा फोटो येथे दिसेल.</h3>
-<p class="note">AI रोग ओळखण्याची सुविधा पुढील टप्प्यात जोडली जाईल.</p>
-<button onclick="speak()">🔊 मराठीत ऐका</button>
-</div>
+<section id="water">
+<h2>💧 पाणी व्यवस्थापन</h2>
+<ul>
+<li>पिकाच्या गरजेनुसार पाणी द्यावे.</li>
+<li>ठिबक सिंचनामुळे पाण्याचा कार्यक्षम वापर करता येतो.</li>
+<li>पावसाचे पाणी साठवण्याचे नियोजन करावे.</li>
+<li>शेतातील पाण्याचा अपव्यय टाळावा.</li>
+</ul>
+</section>
+
+<section>
+<h2>👨‍🌾 शेतकरी मार्गदर्शन</h2>
+<p>शेतीविषयक निर्णय घेण्यापूर्वी स्थानिक कृषी अधिकारी, कृषी विज्ञान केंद्र किंवा माती परीक्षण केंद्राचा सल्ला घ्या.</p>
+<p>स्मार्ट शेतकरी म्हणजे माहितीपूर्ण निर्णय घेणारा शेतकरी!</p>
+</section>
+
+</main>
+
+<footer>
+<h3>SMART KRUSHI 2.0</h3>
+<p>Developed as a Science Exhibition Project</p>
+<p>Designed by: Sarvesh Dawale</p>
+<p>Digital India • Smart Agriculture</p>
+</footer>
 
 <script>
+const crops={
+cotton:{
+name:"कापूस",
+season:"खरीप हंगाम",
+info:"कापूस हे महत्त्वाचे नगदी पीक आहे. पिकासाठी योग्य निचरा असलेली जमीन आणि संतुलित पाणी व्यवस्थापन आवश्यक आहे."
+},
+soybean:{
+name:"सोयाबीन",
+season:"खरीप हंगाम",
+info:"सोयाबीन हे तेलबिया पीक आहे. पाण्याचा निचरा, तण नियंत्रण आणि योग्य पीक व्यवस्थापन महत्त्वाचे आहे."
+},
+tur:{
+name:"तूर",
+season:"खरीप हंगाम",
+info:"तूर हे कडधान्य पीक आहे. पाण्याचा निचरा आणि पीक निरीक्षण याकडे लक्ष द्यावे."
+},
+wheat:{
+name:"गहू",
+season:"रब्बी हंगाम",
+info:"गहू हे महत्त्वाचे अन्नधान्य पीक आहे. पेरणीची वेळ, पाणी व्यवस्थापन आणि तण नियंत्रण महत्त्वाचे आहे."
+}
+};
+
+function showCrop(){
+let value=document.getElementById("crop").value;
+let box=document.getElementById("cropInfo");
+if(!value){box.innerHTML="पीक निवडल्यानंतर येथे माहिती दिसेल.";return;}
+let c=crops[value];
+box.innerHTML="<h3>"+c.name+"</h3><p><b>हंगाम:</b> "+c.season+"</p><p>"+c.info+"</p>";
+}
+
 function showPhoto(event){
-const file=event.target.files[0];
-if(file){
-const img=document.getElementById("preview");
-img.src=URL.createObjectURL(file);
-img.style.display="block";
-document.getElementById("result").innerText="फोटो निवडला आहे!";
+let file=event.target.files[0];
+if(!file)return;
+let reader=new FileReader();
+reader.onload=function(){
+document.getElementById("photo").innerHTML="<img src='"+reader.result+"' alt='निवडलेला पिकाचा फोटो'>";
+};
+reader.readAsDataURL(file);
 }
+
+function speak(text){
+if(!("speechSynthesis" in window)){
+alert("तुमच्या ब्राउझरमध्ये आवाजाची सुविधा उपलब्ध नाही.");
+return;
 }
-function speak(){
-let msg=new SpeechSynthesisUtterance(
-"स्मार्ट कृषी दोन पॉइंट झिरो मध्ये आपले स्वागत आहे. कृपया पिकाचा फोटो निवडा."
-);
+let msg=new SpeechSynthesisUtterance(text);
 msg.lang="mr-IN";
 speechSynthesis.speak(msg);
 }
 </script>
+
 </body>
 </html>
