@@ -104,6 +104,21 @@ footer{background:#14532d;color:white;text-align:center;padding:20px}
 <p>Designed by: Sarvesh Dawale</p>
 <p>Digital India • Smart Agriculture</p>
 </footer>
+  <section id="vidarbha">
+<h2>🌾 विदर्भ स्मार्ट कृषी मार्गदर्शन</h2>
+<p>तुमचे पीक निवडा:</p>
+
+<select id="vidCrop" onchange="vidAdvice()">
+<option value="">-- पीक निवडा --</option>
+<option value="cotton">कापूस</option>
+<option value="soybean">सोयाबीन</option>
+<option value="tur">तूर</option>
+</select>
+
+<div id="vidResult" class="card">
+पीक निवडल्यानंतर मार्गदर्शन येथे दिसेल.
+</div>
+  </section>
 
 <script>
 const crops={
@@ -155,6 +170,18 @@ return;
 let msg=new SpeechSynthesisUtterance(text);
 msg.lang="mr-IN";
 speechSynthesis.speak(msg);
+}
+function vidAdvice(){
+ const crop=document.getElementById("vidCrop").value;
+ const result=document.getElementById("vidResult");
+
+ const advice={
+ cotton:"कापूस: शेतात पाण्याचा योग्य निचरा ठेवा. नियमित कीड व रोग निरीक्षण करा. समस्या दिसल्यास कृषी तज्ज्ञांचा सल्ला घ्या.",
+ soybean:"सोयाबीन: पाण्याचा निचरा, तण नियंत्रण आणि पिकाचे नियमित निरीक्षण करा.",
+ tur:"तूर: शेतात पाणी साचू देऊ नका. पिकाची नियमित पाहणी करा आणि रोगाची लक्षणे दिसल्यास तज्ज्ञांचा सल्ला घ्या."
+ };
+
+ result.innerHTML=crop ? "<h3>🌱 तुमच्यासाठी मार्गदर्शन</h3><p>"+advice[crop]+"</p>" : "कृपया पीक निवडा.";
 }
 </script>
 
