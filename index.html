@@ -171,9 +171,7 @@ let msg=new SpeechSynthesisUtterance(text);
 msg.lang="mr-IN";
 speechSynthesis.speak(msg);
 }
-function vidAdvice(){
- const crop=document.getElementById("vidCrop").value;
- const result=document.getElementById("vidResult");
+
 
 function vidAdvice(){
  const crop = document.getElementById("vidCrop").value;
@@ -249,8 +247,8 @@ function vidAdvice(){
 
   
 
- result.innerHTML=crop ? "<h3>🌱 तुमच्यासाठी मार्गदर्शन</h3><p>"+advice[crop]+"</p>" : "कृपया पीक निवडा.";
-}
+ 
+
 </script>
 
 </body>
