@@ -251,6 +251,18 @@ function vidAdvice(){
 
 </script>
 
+
+<button onclick="speakMarathi()">🔊 मराठीत ऐका</button>
+
+<script>
+function speakMarathi() {
+let msg = new SpeechSynthesisUtterance(
+"स्मार्ट कृषी दोन पॉइंट झिरो मध्ये आपले स्वागत आहे. कृपया पिकाचा फोटो निवडा."
+);
+msg.lang = "mr-IN";
+speechSynthesis.speak(msg);
+}
+</script>
 </body>
   <section style="text-align:center;padding:20px">
 <h2>🌱 AI रोग निदान</h2>
