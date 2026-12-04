@@ -1,4 +1,4 @@
-
+kip
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -262,6 +262,17 @@ let msg = new SpeechSynthesisUtterance(
 msg.lang = "mr-IN";
 speechSynthesis.speak(msg);
 }
+<button onclick="speakMarathi()">🔊 मराठीत ऐका</button>
+
+<script>
+function speakMarathi() {
+let msg = new SpeechSynthesisUtterance("स्मार्ट कृषी दोन पॉइंट झिरो मध्ये आपले स्वागत आहे. कृपया पिकाचा फोटो निवडा. आमची प्रणाली पिकाच्या रोगाची प्राथमिक ओळख करण्यास मदत करेल.");
+msg.lang = "mr-IN";
+msg.rate = 0.9;
+speechSynthesis.cancel();
+speechSynthesis.speak(msg);
+}
+</script>
 </script>
 </body>
   <section style="text-align:center;padding:20px">
