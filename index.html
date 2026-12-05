@@ -256,29 +256,29 @@ function vidAdvice(){
 
 <script>
 function speakMarathi() {
-let msg = new SpeechSynthesisUtterance(
-"स्मार्ट कृषी दोन पॉइंट झिरो मध्ये आपले स्वागत आहे. कृपया पिकाचा फोटो निवडा."
-);
-msg.lang = "mr-IN";
-speechSynthesis.speak(msg);
+  let msg = new SpeechSynthesisUtterance(
+    "स्मार्ट कृषी दोन पॉइंट झिरो मध्ये आपले स्वागत आहे. कृपया पिकाचा फोटो निवडा. आमची प्रणाली पिकाच्या रोगाची प्राथमिक ओळख करण्यास मदत करेल."
+  );
+  msg.lang = "mr-IN";
+  msg.rate = 0.9;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(msg);
 }
+</script>
+
 <button onclick="speakMarathi()">🔊 मराठीत ऐका</button>
 
-<script>
-function speakMarathi() {
-let msg = new SpeechSynthesisUtterance("स्मार्ट कृषी दोन पॉइंट झिरो मध्ये आपले स्वागत आहे. कृपया पिकाचा फोटो निवडा. आमची प्रणाली पिकाच्या रोगाची प्राथमिक ओळख करण्यास मदत करेल.");
-msg.lang = "mr-IN";
-msg.rate = 0.9;
-speechSynthesis.cancel();
-speechSynthesis.speak(msg);
-}
-</script>
-</script>
-</
+<section style="text-align:center;padding:20px">
+  <h2>🌱 AI रोग निदान</h2>
+  <p>पिकाचा फोटो तपासण्यासाठी खाली क्लिक करा.</p>
   <a href="https://10d27da00642a0fa51.gradio.live"
-target="_blank"
-style="background:#176b35;color:white;padding:14px 22px;border-radius:10px;text-decoration:none">
-AI रोग निदान सुरू करा
+     target="_blank"
+     style="background:#176b35;color:white;padding:14px 22px;border-radius:10px;text-decoration:none">
+    AI रोग निदान सुरू करा
   </a>
-  </section>
+</section>
+
+</body>
 </html>
+
+  
