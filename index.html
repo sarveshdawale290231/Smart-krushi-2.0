@@ -29,17 +29,91 @@ img{max-width:100%;margin-top:15px;border-radius:10px}
 <option>गहू</option>
 </select>
 
-<h2>📷 पानाचा फोटो निवडा</h2>
-<input type="file" accept="image/*" onchange="showPhoto(event)">
-<img id="preview" style="display:none">
+<section id="farming-knowledge" style="
+background:#ffffff;
+padding:25px;
+margin:20px 0;
+border-radius:15px;
+box-shadow:0 3px 12px rgba(0,0,0,0.08);
+">
+<h2 style="color:#176b3a;">
+🌱 शेती ज्ञान कोपरा
+</h2>
 
-<h3 id="result">तुमचा फोटो येथे दिसेल.</h3>
-<p class="note">AI रोग ओळखण्याची सुविधा पुढील टप्प्यात जोडली जाईल.</p>
-<button onclick="speak()">🔊 मराठीत ऐका</button>
+<p>शेतीविषयक महत्त्वाची माहिती आणि आजचा प्रश्न!</p>
+
+<div style="
+background:#eff8ef;
+padding:18px;
+border-radius:10px;
+">
+<h3 id="farmQuestion" style="color:#176b3a;">
+आजचा प्रश्न
+</h3>
+
+<p id="farmAnswer">
+पिकांची पाने पिवळी पडण्याची संभाव्य कारणे कोणती?
+</p>
+
+<button onclick="showFarmAnswer()" style="
+background:#187b43;
+color:white;
+border:0;
+padding:10px 18px;
+border-radius:8px;
+">
+उत्तर पाहा
+</button>
+
+<p id="farmAnswerText" style="display:none;"></p>
 </div>
+</section>
 
 <script>
-function showPhoto(event){
+const farmData = [
+["पिकांची पाने पिवळी पडण्याची संभाव्य कारणे कोणती?",
+"अन्नद्रव्यांची कमतरता, पाण्याचे अयोग्य व्यवस्थापन किंवा रोग यामुळे पाने पिवळी पडू शकतात."],
+
+["ठिबक सिंचनाचा मुख्य फायदा काय?",
+"पाणी थेट पिकांच्या मुळांजवळ पोहोचते आणि पाण्याची बचत होण्यास मदत होते."],
+
+["माती परीक्षण का करावे?",
+"मातीतील अन्नद्रव्यांची स्थिती समजते आणि योग्य खत व्यवस्थापन करता येते."],
+
+["पीक फेरपालट म्हणजे काय?",
+"एकाच शेतात वेगवेगळ्या हंगामांत वेगवेगळी पिके घेणे म्हणजे पीक फेरपालट."],
+
+["बियाणे पेरण्यापूर्वी काय तपासावे?",
+"बियाण्याची गुणवत्ता, उगवण क्षमता आणि योग्य पेरणीची वेळ तपासावी."],
+
+["शेतात पाणी साचल्यास काय होऊ शकते?",
+"मुळांना हवा कमी मिळू शकते आणि पिकांच्या वाढीवर परिणाम होऊ शकतो."],
+
+["एकात्मिक कीड व्यवस्थापन म्हणजे काय?",
+"जैविक, यांत्रिक आणि आवश्यकतेनुसार योग्य रासायनिक उपायांचा एकत्रित वापर."]
+];
+
+const today = new Date();
+const dayNumber = Math.floor(
+  (Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()) -
+   Date.UTC(today.getFullYear(),0,0)) / 86400000
+);
+const todayData = farmData[dayNumber % farmData.length];
+
+document.getElementById("farmQuestion").innerText =
+"आजचा प्रश्न: " + todayData[0];
+
+document.getElementById("farmAnswer").innerText =
+todayData[0];
+
+function showFarmAnswer() {
+const answer = document.getElementById("farmAnswerText");
+answer.innerText = todayData[1];
+answer.style.display = "block";
+}
+</script>
+
+showPhoto(event){
 const file=event.target.files[0];
 if(file){
 const img=document.getElementById("preview");
