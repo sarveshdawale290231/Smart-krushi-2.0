@@ -72,13 +72,37 @@ footer{background:#14532d;color:white;text-align:center;padding:20px}
 </section>
 
 <section id="disease">
-<h2>🛡️ पीक संरक्षण मार्गदर्शन</h2>
-<p>पिकांवर डाग, पाने पिवळी पडणे किंवा कीड दिसल्यास निरीक्षण करणे महत्त्वाचे आहे.</p>
-<label>पिकाच्या पानाचा फोटो निवडा:</label><br>
-<input type="file" accept="image/*" onchange="showPhoto(event)">
-<div id="photo"></div>
-<p><b>टीप:</b> ही सुविधा सध्या फक्त फोटो दाखवते. रोगाचे AI निदान करत नाही. अचूक निदानासाठी कृषी अधिकारी किंवा तज्ज्ञांचा सल्ला घ्या.</p>
+
+<section id="disease">
+<h2>🌱 SMART KRUSHI 2.0 – AI पीक रोग निदान</h2>
+
+<p>आपल्या पिकाचे नाव निवडा आणि रोगट पानाचा फोटो अपलोड करा.</p>
+
+<button onclick="speakWelcome()">🔊 मराठी आवाज ऐका</button>
+
+<div class="crop-box">
+<h3>🌿 कापूस</h3>
+<input type="file" accept="image/*" onchange="previewCrop(event,'cottonPhoto')">
+<img id="cottonPhoto" style="display:none;width:100%;max-width:300px;margin-top:10px;">
+</div>
+
+<div class="crop-box">
+<h3>🌿 सोयाबीन</h3>
+<input type="file" accept="image/*" onchange="previewCrop(event,'soyPhoto')">
+<img id="soyPhoto" style="display:none;width:100%;max-width:300px;margin-top:10px;">
+</div>
+
+<div class="crop-box">
+<h3>🌿 तूर</h3>
+<input type="file" accept="image/*" onchange="previewCrop(event,'turPhoto')">
+<img id="turPhoto" style="display:none;width:100%;max-width:300px;margin-top:10px;">
+</div>
+
+<p>📷 रोगट पानाचा फोटो येथे अपलोड करा. फोटो निवडल्यानंतर तो लगेच येथे दिसेल.</p>
+
+<p><b>टीप:</b> फोटो पूर्वदृश्य सुविधा उपलब्ध आहे. स्वयंचलित AI रोगनिदान सध्या जोडलेले नाही.</p>
 </section>
+
 
 <section id="water">
 <h2>💧 पाणी व्यवस्थापन</h2>
@@ -277,6 +301,39 @@ function speakMarathi() {
     AI रोग निदान सुरू करा
   </a>
 </section>
+
+<script>
+function previewCrop(event, imageId) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("कृपया फोटो निवडा.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const img = document.getElementById(imageId);
+    img.src = e.target.result;
+    img.style.display = "block";
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function speakWelcome() {
+  const message = "नमस्कार! स्मार्ट कृषी दोन पॉइंट शून्य मध्ये आपले स्वागत आहे. आपल्या पिकाचे नाव निवडा आणि रोगट पानाचा फोटो अपलोड करा. फोटो निवडल्यानंतर तो लगेच स्क्रीनवर दिसेल. स्मार्ट शेती, समृद्ध शेतकरी!";
+
+  const speech = new SpeechSynthesisUtterance(message);
+  speech.lang = "mr-IN";
+  speech.rate = 0.85;
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
+}
+</script>
 
 </body>
 </html>
