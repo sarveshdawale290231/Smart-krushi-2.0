@@ -490,32 +490,37 @@ function openAiPanel(){
   });
 }
 
+function openAiPanel(){
+  const panel = document.getElementById("aiPanel");
+  panel.hidden = false;
+  panel.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
 function closeAiPanel(){
   document.getElementById("aiPanel").hidden = true;
-
   document.getElementById("aiPhoto").value = "";
+  document.getElementById("aiCrop").value = "";
 
   const img = document.getElementById("aiImage");
   img.src = "";
   img.style.display = "none";
 
-  document.getElementById("aiCrop").value = "";
-
   document.getElementById("aiResult").innerHTML =
     "<h3>📋 निदान अहवाल</h3>" +
     "<p>पुन्हा तपासणी करण्यासाठी पीक आणि फोटो निवडा.</p>";
 }
+
 function aiPreview(event){
-  const file = event.target.files[0]
-  if(file && !["image/jpeg","image/png","image/webp"].includes(file.type)){
-  alert("कृपया JPG, PNG किंवा WEBP स्वरूपातील फोटो निवडा.");
-  event.target.value = "";
-  return;
-  }
+  const file = event.target.files[0];
+
   if(!file) return;
 
-  if(!file.type.startsWith("image/")){
-    alert("कृपया योग्य फोटो निवडा.");
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+    alert("कृपया JPG, PNG किंवा WEBP फोटो निवडा.");
+    event.target.value = "";
     return;
   }
 
@@ -524,12 +529,10 @@ function aiPreview(event){
   img.style.display = "block";
 
   document.getElementById("aiResult").innerHTML =
-    "<h3>📋 निदान अहवाल</h3><p>फोटो यशस्वीरीत्या अपलोड झाला आहे. आता तपासणीसाठी तयार आहे.</p>";
+    "<h3>📋 निदान अहवाल</h3>" +
+    "<p>✅ फोटो यशस्वीरीत्या अपलोड झाला आहे.</p>";
 }
-document.getElementById("aiResult").innerHTML =
-  "<h3>📋 निदान अहवाल</h3>" +
-  "<p>नवीन फोटो अपलोड झाला आहे.</p>" +
-  "<p>🔍 तपासणी करण्यासाठी बटण दाबा.</p>";
+
 function showAiDemo(){
   const crop = document.getElementById("aiCrop").value;
   const photo = document.getElementById("aiPhoto").files[0];
@@ -543,19 +546,37 @@ function showAiDemo(){
     alert("कृपया पानाचा फोटो अपलोड करा.");
     return;
   }
-  const resultBox = document.getElementById("aiResult");
-resultBox.scrollIntoView({
-  behavior:"smooth",
-  block:"center"
-});
-document.getElementById("aiResult").innerHTML =
-  "<h3>📋 फोटो अपलोड यशस्वी!</h3>" +
-  "<p>✅ आपल्या पिकाचा फोटो प्राप्त झाला आहे.</p>" +
-  "<p>🌱 आता फोटो तपासणीसाठी तयार आहे.</p>" +
-  "<p>ℹ️ अचूक रोगनिदानासाठी AI मॉडेल जोडणे आवश्यक आहे.</p>";
-  
+
+  document.getElementById("aiResult").innerHTML =
+    "<h3>📋 फोटो अपलोड यशस्वी!</h3>" +
+    "<p>✅ आपल्या पिकाचा फोटो प्राप्त झाला आहे.</p>" +
+    "<p>🌱 पीक: " + crop + "</p>" +
+    "<p>ℹ️ अचूक रोगनिदानासाठी AI मॉडेल जोडणे आवश्यक आहे.</p>";
+}
 
 function speakAiDemo(){
+  const crop = document.getElementById("aiCrop").value;
+  const photo = document.getElementById("aiPhoto").files[0];
+
+  let message = "स्मार्ट कृषी दोन पॉइंट झिरो. ";
+
+  if(!crop){
+    message += "कृपया प्रथम आपले पीक निवडा.";
+  }else if(!photo){
+    message += "आपण " + crop + " हे पीक निवडले आहे. आता पानाचा फोटो अपलोड करा.";
+  }else{
+    message += "आपला फोटो अपलोड झाला आहे. अचूक रोगनिदानासाठी AI मॉडेल आवश्यक आहे.";
+  }
+
+  const speech = new SpeechSynthesisUtterance(message);
+  speech.lang = "mr-IN";
+  speech.rate = 0.9;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(speech);
+}
+
+
   const crop = document.getElementById("aiCrop").value;
   const photo = document.getElementById("aiPhoto").files[0];
 
