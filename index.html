@@ -557,6 +557,13 @@ function showAiDemo(){
 function speakAiDemo(){
   const crop = document.getElementById("aiCrop").value;
   const photo = document.getElementById("aiPhoto").files[0];
+    const speech = new SpeechSynthesisUtterance(message);
+  speech.lang = "mr-IN";
+  speech.rate = 0.9;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(speech);
+}
 
   let message = "स्मार्ट कृषी दोन पॉइंट झिरो. ";
 
