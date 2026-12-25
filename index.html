@@ -492,10 +492,26 @@ function openAiPanel(){
 
 function closeAiPanel(){
   document.getElementById("aiPanel").hidden = true;
-}
 
+  document.getElementById("aiPhoto").value = "";
+
+  const img = document.getElementById("aiImage");
+  img.src = "";
+  img.style.display = "none";
+
+  document.getElementById("aiCrop").value = "";
+
+  document.getElementById("aiResult").innerHTML =
+    "<h3>📋 निदान अहवाल</h3>" +
+    "<p>पुन्हा तपासणी करण्यासाठी पीक आणि फोटो निवडा.</p>";
+}
 function aiPreview(event){
-  const file = event.target.files[0];
+  const file = event.target.files[0]
+  if(file && !["image/jpeg","image/png","image/webp"].includes(file.type)){
+  alert("कृपया JPG, PNG किंवा WEBP स्वरूपातील फोटो निवडा.");
+  event.target.value = "";
+  return;
+  }
   if(!file) return;
 
   if(!file.type.startsWith("image/")){
@@ -510,7 +526,10 @@ function aiPreview(event){
   document.getElementById("aiResult").innerHTML =
     "<h3>📋 निदान अहवाल</h3><p>फोटो यशस्वीरीत्या अपलोड झाला आहे. आता तपासणीसाठी तयार आहे.</p>";
 }
-
+document.getElementById("aiResult").innerHTML =
+  "<h3>📋 निदान अहवाल</h3>" +
+  "<p>नवीन फोटो अपलोड झाला आहे.</p>" +
+  "<p>🔍 तपासणी करण्यासाठी बटण दाबा.</p>";
 function showAiDemo(){
   const crop = document.getElementById("aiCrop").value;
   const photo = document.getElementById("aiPhoto").files[0];
@@ -524,27 +543,33 @@ function showAiDemo(){
     alert("कृपया पानाचा फोटो अपलोड करा.");
     return;
   }
-
-  document.getElementById("aiResult").innerHTML =
-    "<h3>📋 निदान अहवाल</h3>" +
-    "<p><b>निवडलेले पीक:</b> " + crop + "</p>" +
-    "<p>✅ फोटो यशस्वीरीत्या अपलोड झाला.</p>" +
-    "<p>⚠️ प्रत्यक्ष AI रोग ओळख मॉडेल अद्याप जोडलेले नाही. त्यामुळे रोगाचे नाव आणि उपाय सध्या उपलब्ध नाहीत.</p>";
-}
+  const resultBox = document.getElementById("aiResult");
+resultBox.scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+});
+document.getElementById("aiResult").innerHTML =
+  "<h3>📋 फोटो अपलोड यशस्वी!</h3>" +
+  "<p>✅ आपल्या पिकाचा फोटो प्राप्त झाला आहे.</p>" +
+  "<p>🌱 आता फोटो तपासणीसाठी तयार आहे.</p>" +
+  "<p>ℹ️ अचूक रोगनिदानासाठी AI मॉडेल जोडणे आवश्यक आहे.</p>";
+  
 
 function speakAiDemo(){
   const crop = document.getElementById("aiCrop").value;
   const photo = document.getElementById("aiPhoto").files[0];
 
   let message = "स्मार्ट कृषी दोन पॉइंट झिरो. ";
+if(!crop){
+  message += "कृपया प्रथम आपले पीक निवडा. त्यानंतर पानाचा फोटो अपलोड करा.";
+}else if(!photo){
+  message += "आपण " + crop + " हे पीक निवडले आहे. आता कृपया पानाचा फोटो अपलोड करा.";
+}
 
-  if(!crop){
-    message += "कृपया प्रथम आपले पीक निवडा.";
-  }else if(!photo){
-    message += "कृपया पिकाच्या पानाचा फोटो अपलोड करा.";
   }else{
-    message += "आपण " + crop + " हे पीक निवडले आहे. फोटो यशस्वीरीत्या अपलोड झाला आहे. प्रत्यक्ष ए आय रोग निदान सुविधा अद्याप जोडलेली नाही.";
-  }
+    "<p>🔬 फोटोची प्राथमिक तपासणी करण्यासाठी AI प्रणाली तयार आहे.</p>" +
+"<p>📌 रोगाचे अचूक नाव आणि उपाय मिळवण्यासाठी प्रत्यक्ष AI मॉडेल जोडणे आवश्यक आहे.</p>" +
+"<p>🌾 शेतकऱ्यांनी संशयास्पद लक्षणांसाठी कृषी तज्ज्ञांचा सल्ला घ्यावा.</p>";
 
   const speech = new SpeechSynthesisUtterance(message);
   speech.lang = "mr-IN";
