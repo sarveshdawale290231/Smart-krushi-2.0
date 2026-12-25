@@ -22,6 +22,82 @@ button{background:#15803d;color:white;border:0;font-weight:bold;cursor:pointer}
 img{max-width:100%;border-radius:10px}
 footer{background:#14532d;color:white;text-align:center;padding:20px}
 </style>
+  
+/* AI रोग निदान Interface */
+.ai-launch{
+  width:100%;
+  max-width:320px;
+  padding:16px;
+  font-size:18px;
+  border-radius:12px;
+  background:#176b35;
+  color:white;
+  border:0;
+  cursor:pointer;
+}
+.ai-panel{
+  background:#f3f9f1;
+  border:1px solid #d5e9d5;
+  border-radius:18px;
+  padding:20px;
+  margin-top:20px;
+  text-align:center;
+}
+.ai-panel[hidden]{display:none}
+.ai-heading{
+  color:#176b35;
+  font-size:25px;
+}
+.ai-upload{
+  display:block;
+  background:white;
+  border:2px dashed #68a77b;
+  border-radius:14px;
+  padding:22px 10px;
+  margin:15px 0;
+}
+.ai-panel select,
+.ai-panel input{
+  width:100%;
+  padding:13px;
+  border:1px solid #b9d2bd;
+  border-radius:9px;
+  background:white;
+}
+.ai-preview{
+  max-width:100%;
+  width:280px;
+  max-height:260px;
+  object-fit:contain;
+  margin:15px auto;
+  border-radius:12px;
+}
+.ai-result{
+  background:white;
+  border-left:5px solid #176b35;
+  padding:16px;
+  border-radius:10px;
+  margin-top:18px;
+  text-align:left;
+  line-height:1.8;
+}
+.ai-action{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border-radius:10px;
+  font-size:16px;
+}
+.ai-voice{
+  background:#e1f2e3;
+  color:#176b35;
+  border:1px solid #9ac6a0;
+}
+.ai-close{
+  background:#64748b;
+  margin-top:12px;
+}
+
 </head>
 <body>
 
@@ -293,14 +369,65 @@ function speakMarathi() {
 <button onclick="speakMarathi()">🔊 मराठीत ऐका</button>
 
 <section style="text-align:center;padding:20px">
+  
+<section style="text-align:center;padding:22px">
   <h2>🌱 AI रोग निदान</h2>
-  <p>पिकाचा फोटो तपासण्यासाठी खाली क्लिक करा.</p>
-  <a href="https://10d27da00642a0fa51.gradio.live"
-     target="_blank"
-     style="background:#176b35;color:white;padding:14px 22px;border-radius:10px;text-decoration:none">
-    AI रोग निदान सुरू करा
-  </a>
+  <p>पिकाच्या पानाचे परीक्षण करण्यासाठी खाली क्लिक करा.</p>
+
+  <button class="ai-launch" onclick="openAiPanel()">
+    🌿 AI रोग निदान सुरू करा
+  </button>
+
+  <div class="ai-panel" id="aiPanel" hidden>
+
+    <h2 class="ai-heading">🌱 स्मार्ट AI रोग निदान</h2>
+    <p>आपल्या पिकाच्या आरोग्याची माहिती मिळवा.</p>
+
+    <div class="card">
+      <h3>🌾 १. आपले पीक निवडा</h3>
+      <select id="aiCrop">
+        <option value="">-- पीक निवडा --</option>
+        <option value="कापूस">🌿 कापूस</option>
+        <option value="सोयाबीन">🌿 सोयाबीन</option>
+        <option value="तूर">🌿 तूर</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h3>📸 २. पानाचा फोटो अपलोड करा</h3>
+      <label class="ai-upload">
+        <span>📷 फोटो निवडण्यासाठी येथे क्लिक करा</span>
+        <input type="file" id="aiPhoto"
+          accept="image/*" onchange="aiPreview(event)">
+      </label>
+
+      <img id="aiImage" class="ai-preview"
+        style="display:none" alt="निवडलेल्या पानाचा फोटो">
+    </div>
+
+    <button class="ai-action"
+      onclick="showAiDemo()">
+      🔍 फोटो तपासणी करा
+    </button>
+
+    <div class="ai-result" id="aiResult">
+      <h3>📋 निदान अहवाल</h3>
+      <p>पीक आणि फोटो निवडल्यानंतर येथे माहिती दिसेल.</p>
+    </div>
+
+    <button class="ai-action ai-voice"
+      onclick="speakAiDemo()">
+      🔊 मराठीत संपूर्ण माहिती ऐका
+    </button>
+
+    <button class="ai-action ai-close"
+      onclick="closeAiPanel()">
+      ✖ विभाग बंद करा
+    </button>
+
+  </div>
 </section>
+
 
 <script>
 function previewCrop(event, imageId) {
@@ -333,6 +460,79 @@ function speakWelcome() {
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(speech);
 }
+  
+function openAiPanel(){
+  document.getElementById("aiPanel").hidden = false;
+  document.getElementById("aiPanel").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+function closeAiPanel(){
+  document.getElementById("aiPanel").hidden = true;
+}
+
+function aiPreview(event){
+  const file = event.target.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")){
+    alert("कृपया योग्य फोटो निवडा.");
+    return;
+  }
+
+  const img = document.getElementById("aiImage");
+  img.src = URL.createObjectURL(file);
+  img.style.display = "block";
+
+  document.getElementById("aiResult").innerHTML =
+    "<h3>📋 निदान अहवाल</h3><p>फोटो यशस्वीरीत्या अपलोड झाला आहे. आता तपासणीसाठी तयार आहे.</p>";
+}
+
+function showAiDemo(){
+  const crop = document.getElementById("aiCrop").value;
+  const photo = document.getElementById("aiPhoto").files[0];
+
+  if(!crop){
+    alert("कृपया प्रथम पीक निवडा.");
+    return;
+  }
+
+  if(!photo){
+    alert("कृपया पानाचा फोटो अपलोड करा.");
+    return;
+  }
+
+  document.getElementById("aiResult").innerHTML =
+    "<h3>📋 निदान अहवाल</h3>" +
+    "<p><b>निवडलेले पीक:</b> " + crop + "</p>" +
+    "<p>✅ फोटो यशस्वीरीत्या अपलोड झाला.</p>" +
+    "<p>⚠️ प्रत्यक्ष AI रोग ओळख मॉडेल अद्याप जोडलेले नाही. त्यामुळे रोगाचे नाव आणि उपाय सध्या उपलब्ध नाहीत.</p>";
+}
+
+function speakAiDemo(){
+  const crop = document.getElementById("aiCrop").value;
+  const photo = document.getElementById("aiPhoto").files[0];
+
+  let message = "स्मार्ट कृषी दोन पॉइंट झिरो. ";
+
+  if(!crop){
+    message += "कृपया प्रथम आपले पीक निवडा.";
+  }else if(!photo){
+    message += "कृपया पिकाच्या पानाचा फोटो अपलोड करा.";
+  }else{
+    message += "आपण " + crop + " हे पीक निवडले आहे. फोटो यशस्वीरीत्या अपलोड झाला आहे. प्रत्यक्ष ए आय रोग निदान सुविधा अद्याप जोडलेली नाही.";
+  }
+
+  const speech = new SpeechSynthesisUtterance(message);
+  speech.lang = "mr-IN";
+  speech.rate = 0.9;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(speech);
+}
+
 </script>
 
 </body>
