@@ -399,7 +399,22 @@ function speakMarathi() {
     🌿 AI रोग निदान सुरू करा
   </button>
 
-  <div class="ai-panel" id="aiPanel" hidden>
+function openAiPanel() {
+  const panel = document.getElementById("aiPanel");
+
+  if (!panel) {
+    alert("AI Panel सापडले नाही!");
+    return;
+  }
+
+  panel.hidden = false;
+  panel.style.display = "block";
+
+  panel.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
 
     <h2 class="ai-heading">🌱 स्मार्ट AI रोग निदान</h2>
     <p>आपल्या पिकाच्या आरोग्याची माहिती मिळवा.</p>
