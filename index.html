@@ -395,10 +395,10 @@ function speakMarathi() {
   <h2>🌱 AI रोग निदान</h2>
   <p>पिकाच्या पानाचे परीक्षण करण्यासाठी खाली क्लिक करा.</p>
 
-  <button class="ai-launch" onclick="openAiPanel()">
-    🌿 AI रोग निदान सुरू करा
+  <button class="ai-launch"
+onclick="document.getElementById('aiPanel').hidden=false">
+🌿 AI रोग निदान सुरू करा
   </button>
-
 function openAiPanel() {
   const panel = document.getElementById("aiPanel");
 
