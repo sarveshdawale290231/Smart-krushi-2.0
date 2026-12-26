@@ -572,10 +572,38 @@ function speakAiDemo(){
   }else if(!photo){
     message += "आपण " + crop + " हे पीक निवडले आहे. आता पानाचा फोटो अपलोड करा.";
   }else{
-    message += "आपला फोटो अपलोड झाला आहे. अचूक रोगनिदानासाठी AI मॉडेल आवश्यक आहे.";
+
+function previewCrop(event, imageId) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("कृपया फोटो निवडा.");
+    return;
   }
 
-  const speech = new SpeechSynthesisUtterance(message);
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const img = document.getElementById(imageId);
+    img.src = e.target.result;
+    img.style.display = "block";
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function speakWelcome() {
+  speak("नमस्कार! स्मार्ट कृषी दोन पॉइंट शून्य मध्ये आपले स्वागत आहे. आपल्या पिकाचे नाव निवडा आणि रोगट पानाचा फोटो अपलोड करा.");
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("आवाजाची सुविधा उपलब्ध नाही.");
+    return;
+  }
+
+  const speech = new SpeechSynthesisUtterance(text);
   speech.lang = "mr-IN";
   speech.rate = 0.9;
 
@@ -583,31 +611,87 @@ function speakAiDemo(){
   speechSynthesis.speak(speech);
 }
 
+function openAiPanel() {
+  const panel = document.getElementById("aiPanel");
+  panel.hidden = false;
+  panel.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
 
+function closeAiPanel() {
+  document.getElementById("aiPanel").hidden = true;
+  document.getElementById("aiPhoto").value = "";
+  document.getElementById("aiCrop").value = "";
+
+  const img = document.getElementById("aiImage");
+  img.src = "";
+  img.style.display = "none";
+
+  document.getElementById("aiResult").innerHTML =
+    "<h3>📋 निदान अहवाल</h3>" +
+    "<p>पुन्हा तपासणी करण्यासाठी पीक आणि फोटो निवडा.</p>";
+}
+
+function aiPreview(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("कृपया योग्य फोटो निवडा.");
+    event.target.value = "";
+    return;
+  }
+
+  const img = document.getElementById("aiImage");
+  img.src = URL.createObjectURL(file);
+  img.style.display = "block";
+
+  document.getElementById("aiResult").innerHTML =
+    "<h3>📋 फोटो प्राप्त झाला!</h3>" +
+    "<p>✅ फोटो यशस्वीरीत्या अपलोड झाला आहे.</p>";
+}
+
+function showAiDemo() {
+  const crop = document.getElementById("aiCrop").value;
+  const photo = document.getElementById("aiPhoto").files[0];
+
+  if (!crop) {
+    alert("कृपया प्रथम पीक निवडा.");
+    return;
+  }
+
+  if (!photo) {
+    alert("कृपया पानाचा फोटो अपलोड करा.");
+    return;
+  }
+
+  document.getElementById("aiResult").innerHTML =
+    "<h3>📋 फोटो तपासणी</h3>" +
+    "<p>✅ फोटो यशस्वीरीत्या प्राप्त झाला.</p>" +
+    "<p>🌱 पीक: " + crop + "</p>" +
+    "<p>📸 निवडलेला फोटो तपासणीसाठी उपलब्ध आहे.</p>" +
+    "<p>रोगाचे नाव निश्चित करण्यासाठी प्रत्यक्ष AI विश्लेषण आवश्यक आहे.</p>";
+}
+
+function speakAiDemo() {
   const crop = document.getElementById("aiCrop").value;
   const photo = document.getElementById("aiPhoto").files[0];
 
   let message = "स्मार्ट कृषी दोन पॉइंट झिरो. ";
-if(!crop){
-  message += "कृपया प्रथम आपले पीक निवडा. त्यानंतर पानाचा फोटो अपलोड करा.";
-}else if(!photo){
-  message += "आपण " + crop + " हे पीक निवडले आहे. आता कृपया पानाचा फोटो अपलोड करा.";
+
+  if (!crop) {
+    message += "कृपया प्रथम आपले पीक निवडा.";
+  } else if (!photo) {
+    message += "आपण " + crop +
+      " हे पीक निवडले आहे. आता पानाचा फोटो अपलोड करा.";
+  } else {
+    message += "आपला फोटो यशस्वीरीत्या अपलोड झाला आहे.";
+  }
+
+  speak(message);
 }
-
-  }else{
-    "<p>🔬 फोटोची प्राथमिक तपासणी करण्यासाठी AI प्रणाली तयार आहे.</p>" +
-"<p>📌 रोगाचे अचूक नाव आणि उपाय मिळवण्यासाठी प्रत्यक्ष AI मॉडेल जोडणे आवश्यक आहे.</p>" +
-"<p>🌾 शेतकऱ्यांनी संशयास्पद लक्षणांसाठी कृषी तज्ज्ञांचा सल्ला घ्यावा.</p>";
-
-  const speech = new SpeechSynthesisUtterance(message);
-  speech.lang = "mr-IN";
-  speech.rate = 0.9;
-
-  speechSynthesis.cancel();
-  speechSynthesis.speak(speech);
-}
-
-</script>
 
 </body>
 </html>
