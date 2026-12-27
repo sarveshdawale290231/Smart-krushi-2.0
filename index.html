@@ -114,6 +114,56 @@ footer{background:#14532d;color:white;text-align:center;padding:20px}
   margin-top:12px;
 }
 
+/* DAILY AGRICULTURE QUESTION */
+
+.daily-krushi {
+  background: linear-gradient(135deg, #e8f5e9, #ffffff);
+  border: 2px solid #b7ddb9;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+}
+
+.daily-krushi h2 {
+  color: #176b32;
+  text-align: center;
+  font-size: 23px;
+}
+
+.daily-krushi .daily-date {
+  text-align: center;
+  color: #52745a;
+  font-size: 13px;
+}
+
+.daily-krushi .daily-question {
+  font-weight: bold;
+  font-size: 17px;
+  color: #234b2b;
+  line-height: 1.7;
+}
+
+.daily-krushi .daily-answer {
+  display: none;
+  background: #f1f8e9;
+  padding: 14px;
+  border-radius: 10px;
+  line-height: 1.8;
+  margin-top: 14px;
+}
+
+.daily-krushi button {
+  background: #218838;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font-size: 15px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
 </style>
   
 
@@ -215,6 +265,39 @@ footer{background:#14532d;color:white;text-align:center;padding:20px}
 <h2>👨‍🌾 शेतकरी मार्गदर्शन</h2>
 <p>शेतीविषयक निर्णय घेण्यापूर्वी स्थानिक कृषी अधिकारी, कृषी विज्ञान केंद्र किंवा माती परीक्षण केंद्राचा सल्ला घ्या.</p>
 <p>स्मार्ट शेतकरी म्हणजे माहितीपूर्ण निर्णय घेणारा शेतकरी!</p>
+</section>
+
+<section class="daily-krushi" id="dailyKrushi">
+
+  <h2>🌾 आजचा कृषी प्रश्न</h2>
+
+  <p class="daily-date" id="krushiDate"></p>
+
+  <p class="daily-question">
+    प्रश्न: शेतजमिनीची सुपीकता टिकवून
+    ठेवण्यासाठी कोणकोणत्या उपाययोजना
+    कराव्यात? सविस्तर स्पष्ट करा.
+  </p>
+
+  <button onclick="showKrushiAnswer()">
+    उत्तर वाचा
+  </button>
+
+  <div class="daily-answer" id="krushiAnswer">
+    <h3>उत्तर:</h3>
+
+    <p>जमिनीची सुपीकता टिकवण्यासाठी खालील उपाय करावेत:</p>
+
+    <ol>
+      <li>सेंद्रिय खतांचा नियमित वापर करावा.</li>
+      <li>पीक फेरपालट पद्धतीचा अवलंब करावा.</li>
+      <li>हिरवळीच्या खतांचा वापर करावा.</li>
+      <li>माती परीक्षणानुसार खतांचा वापर करावा.</li>
+      <li>जमिनीची धूप रोखण्यासाठी उपाय करावेत.</li>
+      <li>पाण्याचे योग्य व्यवस्थापन करावे.</li>
+    </ol>
+  </div>
+
 </section>
 
 </main>
@@ -699,6 +782,19 @@ function speakAiDemo() {
   speak(message);
 }
 
+function showKrushiAnswer() {
+  const answer = document.getElementById("krushiAnswer");
+
+  if (answer.style.display === "block") {
+    answer.style.display = "none";
+  } else {
+    answer.style.display = "block";
+  }
+}
+
+document.getElementById("krushiDate").innerText =
+  "दिनांक: " + new Date().toLocaleDateString("mr-IN");
+</script>
 </body>
 </html>
 
